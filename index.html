@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa da Aprendizagem — Tarefa SP 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F8;
+  --surface:#FFFFFF;
+  --surface2:#F0F2F5;
+  --surface3:#E4E8EE;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.14);
+  --ink:#1A1D23;
+  --ink2:#4A5568;
+  --ink3:#8A95A3;
+  --green:#1A7A3C;--green-l:#E6F4EC;--green-m:#2E9E52;
+  --blue:#1A55A0;--blue-l:#E6EEF9;--blue-m:#2468C0;
+  --yellow:#9A6A00;--yellow-l:#FDF5E0;--yellow-m:#C4880A;
+  --red:#C0392B;--red-l:#FDECEA;--red-m:#E04B3A;
+  --purple:#6B3FA0;--purple-l:#F0EAF8;--purple-m:#8050C0;
+  --orange:#B05800;--orange-l:#FEF0E0;--orange-m:#D47010;
+  --teal:#0E7C7B;--teal-l:#E3F5F5;
+  --r:8px;--r-lg:14px;--r-xl:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,0.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;height:52px;padding:0 1.5rem;gap:0;overflow-x:auto;
+}
+.brand{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:var(--ink);white-space:nowrap;margin-right:1.5rem;flex-shrink:0;display:flex;align-items:center;gap:.4rem}
+.brand span{color:var(--green-m)}
+nav a{color:var(--ink3);text-decoration:none;font-size:12px;font-weight:500;padding:0 .85rem;height:52px;display:flex;align-items:center;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;flex-shrink:0}
+nav a:hover,nav a.active{color:var(--ink);border-bottom-color:var(--green-m)}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;padding:4rem 1.5rem 3rem;
+  background:linear-gradient(135deg,#1A7A3C 0%,#1A55A0 100%);
+}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 80px)}
+.hero-inner{max-width:840px;margin:0 auto;position:relative;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .85rem;border-radius:20px;margin-bottom:1.25rem}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.05;color:#fff;margin-bottom:.5rem;letter-spacing:-.02em}
+.hero h1 em{opacity:.75;font-style:normal}
+.hero-sub{font-size:.95rem;color:rgba(255,255,255,.8);max-width:560px;margin:.65rem auto 1.75rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;font-size:12px}
+.hero-meta span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:.25rem .75rem;color:#fff}
+.hero-meta span strong{color:#fff;font-weight:600}
+
+/* LAYOUT */
+.page{max-width:840px;margin:0 auto;padding:2rem 1.5rem 5rem}
+section{margin-bottom:3rem;padding-top:.5rem}
+.section-tag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem}
+.section-tag::before{content:'';width:20px;height:2px;background:var(--green-m);border-radius:1px}
+h2{font-family:'Syne',sans-serif;font-weight:700;font-size:1.45rem;margin-bottom:.65rem;letter-spacing:-.01em;color:var(--ink)}
+h3{font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;margin-bottom:.4rem;color:var(--ink)}
+p{color:var(--ink2);margin-bottom:.6rem;font-size:14px}
+p strong{color:var(--ink);font-weight:600}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-lg);padding:1.25rem 1.5rem}
+.card-sm{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.85rem 1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* METRICS */
+.metric{border-radius:var(--r);padding:.9rem 1rem;border:1px solid var(--border)}
+.metric-label{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.25rem;font-weight:600}
+.metric-val{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;line-height:1}
+.metric-sub{font-size:11px;color:var(--ink3);margin-top:.2rem}
+.m-g{background:var(--green-l);border-color:rgba(26,122,60,.15)}.m-g .metric-val{color:var(--green)}
+.m-b{background:var(--blue-l);border-color:rgba(26,85,160,.15)}.m-b .metric-val{color:var(--blue)}
+.m-y{background:var(--yellow-l);border-color:rgba(154,106,0,.15)}.m-y .metric-val{color:var(--yellow)}
+.m-p{background:var(--purple-l);border-color:rgba(107,63,160,.15)}.m-p .metric-val{color:var(--purple)}
+
+/* PDCA */
+.pdca-ring{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.25rem 0}
+.pdca-q{border-radius:var(--r-lg);padding:1.2rem 1.4rem;border:1.5px solid;position:relative;overflow:hidden}
+.pdca-q::before{content:attr(data-letter);position:absolute;right:-8px;bottom:-18px;font-family:'Syne',sans-serif;font-weight:800;font-size:6.5rem;opacity:.07;line-height:1;pointer-events:none;color:inherit}
+.pq-plan{background:var(--blue-l);border-color:rgba(26,85,160,.2)}
+.pq-do{background:var(--green-l);border-color:rgba(26,122,60,.2)}
+.pq-check{background:var(--yellow-l);border-color:rgba(154,106,0,.2)}
+.pq-act{background:var(--purple-l);border-color:rgba(107,63,160,.2)}
+.pdca-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:4px;margin-bottom:.5rem}
+.pq-plan .pdca-badge{background:rgba(26,85,160,.12);color:var(--blue)}
+.pq-do .pdca-badge{background:rgba(26,122,60,.12);color:var(--green)}
+.pq-check .pdca-badge{background:rgba(154,106,0,.12);color:var(--yellow)}
+.pq-act .pdca-badge{background:rgba(107,63,160,.12);color:var(--purple)}
+.pdca-q h3{font-size:13px;margin-bottom:.3rem}
+.pdca-q p{font-size:12px;color:var(--ink2);margin-bottom:.35rem}
+.pdca-items{list-style:none;margin-top:.4rem}
+.pdca-items li{font-size:12px;color:var(--ink2);padding:.22rem 0;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:.45rem}
+.pdca-items li:last-child{border:none}
+.pdca-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.pq-plan .pdca-dot{background:var(--blue)}
+.pq-do .pdca-dot{background:var(--green)}
+.pq-check .pdca-dot{background:var(--yellow)}
+.pq-act .pdca-dot{background:var(--purple)}
+
+/* BADGES */
+.badge{font-size:10px;padding:.18rem .6rem;border-radius:20px;font-weight:600;white-space:nowrap;display:inline-block}
+.bg{background:var(--green-l);color:var(--green);border:1px solid rgba(26,122,60,.2)}
+.bb{background:var(--blue-l);color:var(--blue);border:1px solid rgba(26,85,160,.2)}
+.by{background:var(--yellow-l);color:var(--yellow);border:1px solid rgba(154,106,0,.2)}
+.br{background:var(--red-l);color:var(--red);border:1px solid rgba(192,57,43,.2)}
+.bp{background:var(--purple-l);color:var(--purple);border:1px solid rgba(107,63,160,.2)}
+.bo{background:var(--orange-l);color:var(--orange);border:1px solid rgba(176,88,0,.2)}
+.bt{background:var(--teal-l);color:var(--teal);border:1px solid rgba(14,124,123,.2)}
+
+/* ETAPAS */
+.etapas{margin:1.25rem 0}
+.etapa{display:grid;grid-template-columns:44px 1fr;gap:0;position:relative}
+.etapa-left{display:flex;flex-direction:column;align-items:center;padding-top:3px}
+.etapa-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;flex-shrink:0;border:2px solid}
+.etapa-line{flex:1;width:2px;background:var(--surface3);margin:4px 0;min-height:16px}
+.etapa:last-child .etapa-line{display:none}
+.etapa-body{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-lg);padding:1rem 1.2rem;margin-bottom:10px;margin-left:4px}
+.etapa-head{display:flex;align-items:flex-start;gap:.6rem;flex-wrap:wrap;margin-bottom:.5rem}
+.etapa-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--ink);flex:1;min-width:160px}
+.etapa-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:.5rem}
+.etapa-desc{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-bottom:.5rem}
+.etapa-desc strong{color:var(--ink)}
+.etapa-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:.5rem;align-items:center}
+.chip{font-size:11px;color:var(--ink3);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.2rem .55rem;display:flex;align-items:center;gap:.3rem}
+
+/* INPUTS */
+.si{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--ink);font-size:11px;font-weight:600;padding:.25rem .5rem;cursor:pointer;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.si:hover,.si:focus{border-color:var(--green-m)}
+.si option{background:#fff;color:var(--ink)}
+.ri{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--ink);font-size:11px;padding:.25rem .6rem;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.ri:focus{border-color:var(--blue)}
+.ri::placeholder{color:var(--ink3)}
+.di{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--ink);font-size:11px;padding:.25rem .5rem;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.di:focus{border-color:var(--yellow)}
+
+/* E1=blue E2=green E3=orange E4=yellow E5=teal E6=purple E7=red */
+.e1 .etapa-num{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+.e2 .etapa-num{border-color:var(--green);color:var(--green);background:var(--green-l)}
+.e3 .etapa-num{border-color:var(--orange);color:var(--orange);background:var(--orange-l)}
+.e4 .etapa-num{border-color:var(--yellow);color:var(--yellow);background:var(--yellow-l)}
+.e5 .etapa-num{border-color:var(--teal);color:var(--teal);background:var(--teal-l)}
+.e6 .etapa-num{border-color:var(--purple);color:var(--purple);background:var(--purple-l)}
+.e7 .etapa-num{border-color:var(--red);color:var(--red);background:var(--red-l)}
+
+/* PROGRESS */
+.progress-row{margin-bottom:.7rem}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:.25rem;font-size:12px}
+.progress-label span{color:var(--ink3)}
+.progress-label strong{color:var(--ink2);font-weight:500}
+.progress-track{height:7px;background:var(--surface3);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .8s ease}
+
+/* COPA BRACKET */
+.bracket{margin:1.25rem 0}
+.bimestre-block{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-lg);padding:1.1rem 1.25rem;margin-bottom:10px}
+.bimestre-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.fase-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.6rem;align-items:center}
+.fase-label{font-size:11px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;min-width:80px}
+.fase-turmas{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.turma-slot{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:.3rem .7rem;font-size:11px;color:var(--ink2);display:flex;align-items:center;gap:.35rem}
+.turma-slot.winner{background:var(--green-l);border-color:rgba(26,122,60,.25);color:var(--green);font-weight:600}
+.turma-slot.finalist{background:var(--blue-l);border-color:rgba(26,85,160,.2);color:var(--blue)}
+.vs{font-size:10px;font-weight:700;color:var(--ink3)}
+.final-match{background:linear-gradient(135deg,var(--green-l),var(--blue-l));border:1.5px solid rgba(26,122,60,.25);border-radius:var(--r-lg);padding:1rem 1.25rem;margin-top:.5rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.trophy{font-size:28px}
+.final-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--ink)}
+.final-sub{font-size:12px;color:var(--ink2)}
+
+/* MONITORAMENTO TABS */
+.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--surface3);margin-bottom:1rem}
+.tab-btn{padding:.5rem 1.1rem;font-size:12px;font-weight:600;color:var(--ink3);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;font-family:'Inter',sans-serif}
+.tab-btn.active{color:var(--green-m);border-bottom-color:var(--green-m)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+
+/* INDICADORES TABLE */
+.ind-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:.5rem}
+.ind-table th{background:var(--surface2);color:var(--ink3);font-weight:600;padding:.5rem .75rem;border:1px solid var(--border2);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.ind-table td{padding:.5rem .75rem;border:1px solid var(--border);vertical-align:middle}
+.ind-table tr:nth-child(even) td{background:var(--surface2)}
+.ind-table .turma-label{font-weight:600;color:var(--ink);min-width:100px}
+.full-input{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:5px;color:var(--ink);font-size:11px;padding:.25rem .5rem;font-family:'Inter',sans-serif;outline:none}
+.full-input:focus{border-color:var(--blue)}
+
+/* GANTT */
+.gantt{overflow-x:auto;margin:1rem 0}
+.gantt-table{width:100%;border-collapse:collapse;font-size:12px;min-width:580px}
+.gantt-table th{background:var(--surface2);color:var(--ink3);font-weight:600;padding:.45rem .65rem;border:1px solid var(--border2);text-align:center;font-size:11px}
+.gantt-table th.lc{text-align:left;min-width:170px}
+.gantt-table td{padding:.4rem .5rem;border:1px solid var(--border);background:var(--surface);vertical-align:middle}
+.gantt-table td.lc2{font-weight:500;color:var(--ink);background:var(--surface2);min-width:170px;font-size:12px}
+.gbar{height:16px;border-radius:3px;min-width:16px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;padding:0 4px;white-space:nowrap}
+.gcell{display:flex;align-items:center;gap:3px}
+
+/* CRONOGRAMA EDIT */
+.crono-grid{display:grid;gap:8px;margin:1rem 0}
+.crono-row{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.75rem 1rem;display:grid;grid-template-columns:180px 1fr 1fr 130px;gap:10px;align-items:center}
+.crono-etapa{font-size:12px;font-weight:600;color:var(--ink)}
+.crono-label{font-size:10px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+
+/* AVALIAÇÃO */
+.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
+.ind-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.85rem 1rem;border-left:3px solid}
+.ind-card-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+.ind-card-val{font-size:13px;color:var(--ink);font-weight:500}
+.ind-card-tool{font-size:11px;color:var(--ink3);margin-top:.2rem}
+
+/* RESULT LIST */
+.result-list{display:grid;gap:8px;margin:1rem 0}
+.result-item{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.85rem 1rem;display:flex;gap:.75rem;align-items:flex-start}
+.result-num{width:26px;height:26px;border-radius:50%;background:var(--green-l);border:1.5px solid rgba(26,122,60,.25);color:var(--green);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif;margin-top:1px}
+.result-text{font-size:13px;color:var(--ink2)}
+.result-text strong{color:var(--ink)}
+
+/* UPDATE STAMP */
+.update-stamp{display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.55rem 1rem;font-size:12px;color:var(--ink2);margin-bottom:1.5rem}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green-m);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+
+/* SAVE BAR */
+.save-bar{position:fixed;bottom:1.25rem;right:1.25rem;z-index:300;display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-lg);padding:.55rem .9rem;box-shadow:0 4px 24px rgba(0,0,0,.12);transition:opacity .3s,transform .3s;opacity:0;transform:translateY(6px);pointer-events:none}
+.save-bar.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.save-btn{background:var(--green-m);color:#fff;font-size:12px;font-weight:700;border:none;border-radius:7px;padding:.35rem .85rem;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .2s}
+.save-btn:hover{opacity:.85}
+.save-hint{font-size:11px;color:var(--ink3)}
+
+/* CRITERIO */
+.criterio-grid{display:grid;gap:8px;margin:1rem 0}
+.criterio-item{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.85rem 1rem;display:flex;align-items:center;gap:.9rem}
+.c-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.c-title{font-size:13px;font-weight:600;color:var(--ink)}
+.c-desc{font-size:11px;color:var(--ink3);margin-top:1px}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border2);text-align:center;padding:1.25rem;font-size:11px;color:var(--ink3)}
+
+@media(max-width:620px){
+  .pdca-ring,.grid2,.grid3,.grid4,.ind-grid{grid-template-columns:1fr}
+  .crono-row{grid-template-columns:1fr 1fr}
+  .gantt-table{font-size:11px}
+  .etapa-badge-wrap{margin-left:0}
+}
+@media print{nav,.save-bar{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">⚽ <span>Copa</span>&nbsp;da Aprendizagem</div>
+  <a href="#pdca">PDCA</a>
+  <a href="#objetivos">Objetivos</a>
+  <a href="#etapas">Etapas</a>
+  <a href="#copa">Copa</a>
+  <a href="#monitoramento">Monitor.</a>
+  <a href="#avaliacao">Avaliação</a>
+  <a href="#cronograma">Cronograma</a>
+  <a href="#resultados">Resultados</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⚽ Plano de Ação — 1º Semestre 2026</div>
+    <h1>Copa da Aprendizagem<br><em>Tarefa SP 2026</em></h1>
+    <p class="hero-sub">Gamificação do engajamento estudantil articulando desempenho acadêmico, frequência escolar e protagonismo coletivo — com dois playoffs e grande final do semestre.</p>
+    <div class="hero-meta">
+      <span><strong>Escola:</strong> EE Luiz Simioni Sobrinho</span>
+      <span><strong>Público:</strong> EF Anos Finais + Ensino Médio</span>
+      <span><strong>Estrutura:</strong> 2 Playoffs + Grande Final</span>
+      <span><strong>Culminância:</strong> Jogos reais de futebol</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="update-stamp" id="stamp" style="margin-top:1.5rem">
+    <span class="live-dot"></span>
+    <span>Última atualização: <strong id="last-update">—</strong></span>
+    <span style="margin-left:auto;font-size:11px;color:var(--ink3)">Ctrl+S para salvar · Campos editáveis</span>
+  </div>
+
+  <!-- ══ PDCA ══════════════════════════════ -->
+  <section id="pdca">
+    <div class="section-tag">Ciclo de gestão</div>
+    <h2>Framework PDCA</h2>
+    <p>O plano segue o ciclo <strong>Plan → Do → Check → Act</strong>, com dois loops completos — um por bimestre — garantindo correção de rota contínua até a grande final do semestre.</p>
+    <div class="pdca-ring">
+      <div class="pdca-q pq-plan" data-letter="P">
+        <div class="pdca-badge">P — Plan</div>
+        <h3 style="color:var(--blue)">Planejamento</h3>
+        <p>Definição de metas, critérios e papéis antes do lançamento.</p>
+        <ul class="pdca-items">
+          <li><span class="pdca-dot"></span>Reunião de alinhamento com equipe gestora</li>
+          <li><span class="pdca-dot"></span>Definição de critérios dos dois playoffs</li>
+          <li><span class="pdca-dot"></span>Elaboração do cronograma bimestral</li>
+          <li><span class="pdca-dot"></span>Encontros com líderes de turma e grêmio</li>
+          <li><span class="pdca-dot"></span>Formação de professores em ATPCG</li>
+        </ul>
+      </div>
+      <div class="pdca-q pq-do" data-letter="D">
+        <div class="pdca-badge">D — Do</div>
+        <h3 style="color:var(--green)">Execução</h3>
+        <p>Implementação em dois ciclos bimestrais independentes.</p>
+        <ul class="pdca-items">
+          <li><span class="pdca-dot"></span>1º Bimestre: Playoff 1 do Tarefa SP</li>
+          <li><span class="pdca-dot"></span>Divulgação dos resultados parciais por turma</li>
+          <li><span class="pdca-dot"></span>2º Bimestre: Playoff 2 do Tarefa SP</li>
+          <li><span class="pdca-dot"></span>Intervenções pedagógicas contínuas</li>
+          <li><span class="pdca-dot"></span>Reforço positivo e mobilização das lideranças</li>
+        </ul>
+      </div>
+      <div class="pdca-q pq-check" data-letter="C">
+        <div class="pdca-badge">C — Check</div>
+        <h3 style="color:var(--yellow)">Verificação</h3>
+        <p>Monitoramento em dois momentos: ao fim de cada bimestre.</p>
+        <ul class="pdca-items">
+          <li><span class="pdca-dot"></span>Relatórios Tarefa SP por turma (1º Bim)</li>
+          <li><span class="pdca-dot"></span>Apuração do Campeão do 1º Playoff</li>
+          <li><span class="pdca-dot"></span>Relatórios Tarefa SP por turma (2º Bim)</li>
+          <li><span class="pdca-dot"></span>Apuração do Campeão do 2º Playoff</li>
+          <li><span class="pdca-dot"></span>Definição dos finalistas da Grande Final</li>
+        </ul>
+      </div>
+      <div class="pdca-q pq-act" data-letter="A">
+        <div class="pdca-badge">A — Act</div>
+        <h3 style="color:var(--purple)">Ação Corretiva</h3>
+        <p>Ajustes entre os playoffs e culminância final do semestre.</p>
+        <ul class="pdca-items">
+          <li><span class="pdca-dot"></span>Correção de rota entre Playoff 1 e 2</li>
+          <li><span class="pdca-dot"></span>Reorientação de turmas com baixo engajamento</li>
+          <li><span class="pdca-dot"></span>Grande Final: Campeão 1º × Campeão 2º</li>
+          <li><span class="pdca-dot"></span>Premiação e celebração coletiva</li>
+          <li><span class="pdca-dot"></span>Relatório final e aprendizados para 2º semestre</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ OBJETIVOS ══════════════════════════════ -->
+  <section id="objetivos">
+    <div class="section-tag">O que queremos alcançar</div>
+    <h2>Objetivos</h2>
+    <p>Promover o <strong>engajamento</strong>, a <strong>responsabilidade coletiva</strong> e a melhoria dos indicadores de aprendizagem por meio da articulação entre Tarefa SP, liderança estudantil, formação docente e culminância esportiva em dois ciclos bimestrais.</p>
+    <div class="grid4">
+      <div class="metric m-g"><div class="metric-label">Engajamento</div><div class="metric-val">↑</div><div class="metric-sub">Tarefas realizadas</div></div>
+      <div class="metric m-b"><div class="metric-label">Frequência</div><div class="metric-val">↑</div><div class="metric-sub">Presença escolar</div></div>
+      <div class="metric m-y"><div class="metric-label">Liderança</div><div class="metric-val">+</div><div class="metric-sub">Protagonismo estudantil</div></div>
+      <div class="metric m-p"><div class="metric-label">Clima</div><div class="metric-val">♦</div><div class="metric-sub">Convivência positiva</div></div>
+    </div>
+    <div class="card" style="margin-top:.75rem">
+      <h3 style="font-size:13px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.65rem;font-weight:600">Objetivos Específicos</h3>
+      <div style="display:grid;gap:7px">
+        <div style="display:flex;gap:.6rem;align-items:flex-start;font-size:13px;color:var(--ink2)"><span style="color:var(--green);font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif">01</span>Incentivar a realização qualificada das tarefas do Tarefa SP em dois ciclos bimestrais</div>
+        <div style="display:flex;gap:.6rem;align-items:flex-start;font-size:13px;color:var(--ink2)"><span style="color:var(--blue);font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif">02</span>Ampliar a frequência e o desempenho acadêmico dos estudantes</div>
+        <div style="display:flex;gap:.6rem;align-items:flex-start;font-size:13px;color:var(--ink2)"><span style="color:var(--yellow);font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif">03</span>Fortalecer a liderança estudantil — líderes de turma e grêmio como multiplicadores</div>
+        <div style="display:flex;gap:.6rem;align-items:flex-start;font-size:13px;color:var(--ink2)"><span style="color:var(--orange);font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif">04</span>Alinhar práticas pedagógicas e estratégias de engajamento em ATPCG</div>
+        <div style="display:flex;gap:.6rem;align-items:flex-start;font-size:13px;color:var(--ink2)"><span style="color:var(--purple);font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif">05</span>Valorizar o esforço coletivo pela culminância esportiva — Grande Final do Semestre</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:8px">
+      <h3 style="font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.55rem;font-weight:600">Público-Alvo</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="badge bb">👩‍🎓 Estudantes EF Anos Finais</span>
+        <span class="badge bb">🎓 Estudantes Ensino Médio</span>
+        <span class="badge bg">👩‍🏫 Professores</span>
+        <span class="badge by">🏫 Equipe Gestora</span>
+        <span class="badge by">📋 Coordenação Pedagógica</span>
+        <span class="badge bp">⭐ Líderes de Turma</span>
+        <span class="badge bp">🏛️ Grêmio Estudantil</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ETAPAS ══════════════════════════════ -->
+  <section id="etapas">
+    <div class="section-tag">Como vamos fazer</div>
+    <h2>Etapas do Plano de Ação</h2>
+    <p>Sete etapas estruturadas em dois ciclos bimestrais, com grande final ao final do semestre. Todos os campos de responsável, data e status são editáveis.</p>
+
+    <div class="etapas">
+
+      <!-- E1 -->
+      <div class="etapa e1">
+        <div class="etapa-left"><div class="etapa-num">1</div><div class="etapa-line"></div></div>
+        <div class="etapa-body">
+          <div class="etapa-head">
+            <div class="etapa-title">Reunião de Alinhamento — Equipe Gestora</div>
+          </div>
+          <div class="etapa-desc">
+            <strong>Objetivo:</strong> Garantir alinhamento institucional, clareza dos critérios dos dois playoffs e da grande final, e atribuição de responsabilidades.<br>
+            <strong>Participantes:</strong> Diretor, Vice-Diretor, Coordenadores Pedagógicos e demais membros da gestão.<br>
+            <strong>Ações:</strong> Apresentação do projeto com a nova estrutura de dois playoffs, validação do cronograma bimestral, atribuição de responsáveis por cada fase.
+          </div>
+          <div class="etapa-row">
+            <div class="chip">👤<input class="ri" type="text" placeholder="Responsável" id="resp_1" data-key="resp_1" oninput="dirty()" style="width:130px"></div>
+            <div class="chip">📅
+              <select class="si" id="date_1" data-key="date_1" onchange="dirty()">
+                <option value="">Selecionar data</option>
+                <option value="Semana 1 — Março">Semana 1 — Março</option>
+                <option value="Semana 2 — Março">Semana 2 — Março</option>
+                <option value="Semana 3 — Março">Semana 3 — Março</option>
+                <option value="Início de Abril">Início de Abril</option>
+                <option value="Antes do 1º Bimestre">Antes do 1º Bimestre</option>
+              </select>
+            </div>
+            <select class="si" id="status_1" data-key="status_1" onchange="dirty();updateProgress()">
+              <option value="pendente">⬜ Pendente</option>
+              <option value="andamento">🔵 Em andamento</option>
+              <option value="concluido">✅ Concluído</option>
+              <option value="atrasado">🔴 Atrasado</option>
+            </select>
+            <span class="badge bb">PLAN</span><span class="badge bg">Gestão</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- E2 -->
+      <div class="etapa e2">
+        <div class="etapa-left"><div class="etapa-num">2</div><div class="etapa-line"></div></div>
+        <div class="etapa-body">
+          <div class="etapa-head">
+            <div class="etapa-title">Encontros de Engajamento — Líderes de Turma e Grêmio</div>
+          </div>
+          <div class="etapa-desc">
+            <strong>Objetivo:</strong> Fortalecer o protagonismo estudantil e comunicar as regras dos dois playoffs e da grande final do semestre.<br>
+            <strong>Ações:</strong> Apresentação dos critérios da Copa da Aprendizagem (estrutura bimestral), esclarecimento do papel das lideranças como multiplicadores, definição de estratégias de mobilização por turma.<br>
+            <strong>Resultado esperado:</strong> Líderes capacitados, engajados e prontos para mobilizar suas turmas em ambos os ciclos.
+          </div>
+          <div class="etapa-row">
+            <div class="chip">👤<input class="ri" type="text" placeholder="Responsável" id="resp_2" data-key="resp_2" oninput="dirty()" style="width:130px"></div>
+            <div class="chip">📅
+              <select class="si" id="date_2" data-key="date_2" onchange="dirty()">
+                <option value="">Selecionar data</option>
+                <option value="Semana 1 — Março">Semana 1 — Março</option>
+                <option value="Semana 2 — Março">Semana 2 — Março</option>
+                <option value="Semana 3 — Março">Semana 3 — Março</option>
+                <option value="Final de Março">Final de Março</option>
+                <option value="Início de Abril">Início de Abril</option>
+                <option value="Antes do 1º Playoff">Antes do 1º Playoff</option>
+              </select>
+            </div>
+            <select class="si" id="status_2" data-key="status_2" onchange="dirty();updateProgress()">
+              <option value="pendente">⬜ Pendente</option>
+              <option value="andamento">🔵 Em andamento</option>
+              <option value="concluido">✅ Concluído</option>
+              <option value="atrasado">🔴 Atrasado</option>
+            </select>
+            <span class="badge bb">PLAN</span><span class="badge bp">Protagonismo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- E3 -->
+      <div class="etapa e3">
+        <div class="etapa-left"><div class="etapa-num">3</div><div class="etapa-line"></div></div>
+        <div class="etapa-body">
+          <div class="etapa-head">
+            <div class="etapa-title">Formação de Professores em ATPCG</div>
+          </div>
+          <div class="etapa-desc">
+            <strong>Público:</strong> Professores dos Anos Finais do EF e do Ensino Médio. Participação do Coordenador Pedagógico e Diretor.<br>
+            <strong>Conteúdos:</strong> Organização do Tarefa SP 2026, leitura pedagógica dos dados, estratégias de engajamento por bimestre, alinhamento do discurso institucional sobre a Copa.<br>
+            <strong>Resultado esperado:</strong> Professores alinhados, conscientes de seu papel mobilizador nos dois ciclos do playoff.
+          </div>
+          <div class="etapa-row">
+            <div class="chip">👤<input class="ri" type="text" placeholder="Responsável" id="resp_3" data-key="resp_3" oninput="dirty()" style="width:130px"></div>
+            <div class="chip">📅
+              <select class="si" id="date_3" data-key="date_3" onchange="dirty()">
+                <option value="">Selecionar data</option>
+                <option value="1ª ATPCG de Março">1ª ATPCG de Março</option>
+                <option value="2ª ATPCG de Março">2ª ATPCG de Março</option>
+                <option value="1ª ATPCG de Abril">1ª ATPCG de Abril</option>
+                <option value="Antes do 1º Playoff">Antes do 1º Playoff</option>
+                <option value="Entre os dois Playoffs">Entre os dois Playoffs</option>
+              </select>
+            </div>
+            <select class="si" id="status_3" data-key="status_3" onchange="dirty();updateProgress()">
+              <option value="pendente">⬜ Pendente</option>
+              <option value="andamento">🔵 Em andamento</option>
+              <option value="concluido">✅ Concluído</option>
+              <option value="atrasado">🔴 Atrasado</option>
+            </select>
+            <span class="badge bb">PLAN</span><span class="badge by">Formação</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- E4 -->
+      <div class="etapa e4">
+        <div class="etapa-left"><div class="etapa-num">4</div><div class="etapa-line"></div></div>
+        <div class="etapa-body">
+          <div class="etapa-head">
+            <div class="etapa-title">🏆 Execução do 1º Playoff — 1º Bimestre</div>
+          </div>
+          <div class="etapa-desc">
+            <strong>Período:</strong> 1º Bimestre letivo (abril–maio).<br>
+            <strong>Monitoramento:</strong> Acompanhamento contínuo do percentual de tarefas realizadas, frequência e desempenho por turma na plataforma Tarefa SP.<br>
+            <strong>Divulgação:</strong> Resultados parciais comunicados às turmas periodicamente pelos líderes e pela coordenação.<br>
+            <strong>Encerramento:</strong> Apuração do Campeão do 1º Playoff — turma classificada para a Grande Final do Semestre.<br>
+            <strong>Resultado esperado:</strong> Turma campeã do 1º Bimestre definida e celebrada.
+          </div>
+          <div class="etapa-row">
+            <div class="chip">👤<input class="ri" type="text" placeholder="Responsável" id="resp_4" data-key="resp_4" oninput="dirty()" style="width:130px"></div>
+            <div class="chip">📅
+              <select class="si" id="date_4" data-key="date_4" onchange="dirty()">
+                <option value="">Selecionar período</option>
+                <option value="Abril — 1º Bimestre">Abril — 1º Bimestre</option>
+                <option value="Abril a Maio">Abril a Maio</option>
+                <option value="1º Bimestre completo">1º Bimestre completo</option>
+                <option value="Semanas 1–8 do semestre">Semanas 1–8 do semestre</option>
+              </select>
+            </div>
+            <select class="si" id="status_4" data-key="status_4" onchange="dirty();updateProgress()">
+              <option value="pendente">⬜ Pendente</option>
+              <option value="andamento">🔵 Em andamento</option>
+              <option value="concluido">✅ Concluído</option>
+              <option value="atrasado">🔴 Atrasado</option>
+            </select>
+            <span class="badge bg">DO</span><span class="badge by">CHECK</span><span class="badge bt">1º Playoff</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- E5 -->
+      <div class="etapa e5">
+        <div class="etapa-left"><div class="etapa-num">5</div><div class="etapa-line"></div></div>
+        <div class="etapa-body">
+          <div class="etapa-head">
+            <div class="etapa-title">🔄 Ajuste de Rota — Entre Playoffs</div>
+          </div>
+          <div class="etapa-desc">
+            <strong>Objetivo (ACT do PDCA):</strong> Analisar os dados do 1º Playoff e implementar correções antes do 2º Bimestre.<br>
+            <strong>Ações:</strong> Reunião pedagógica de análise dos resultados do 1º Bimestre; reorientação de turmas com baixo engajamento; reforço das estratégias que funcionaram; nova rodada de mobilização com líderes de turma.<br>
+            <strong>Resultado esperado:</strong> Turmas reengajadas e estratégias reajustadas para o 2º Playoff.
+          </div>
+          <div class="etapa-row">
+            <div class="chip">👤<input class="ri" type="text" placeholder="Responsável" id="resp_5" data-key="resp_5" oninput="dirty()" style="width:130px"></div>
+            <div class="chip">📅
+              <select class="si" id="date_5" data-key="date_5" onchange="dirty()">
+                <option value="">Selecionar data</option>
+                <option value="Início do 2º Bimestre">Início do 2º Bimestre</option>
+                <option value="1ª semana de Maio">1ª semana de Maio</option>
+                <option value="2ª semana de Maio">2ª semana de Maio</option>
+                <option value="ATPCG — entre bimestres">ATPCG — entre bimestres</option>
+              </select>
+            </div>
+            <select class="si" id="status_5" data-key="status_5" onchange="dirty();updateProgress()">
+              <option value="pendente">⬜ Pendente</option>
+              <option value="andamento">🔵 Em andamento</option>
+              <option value="concluido">✅ Concluído</option>
+              <option value="atrasado">🔴 Atrasado</option>
+            </select>
+            <span class="badge bp">ACT</span><span class="badge bo">Reajuste</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- E6 -->
+      <div class="etapa e6">
+        <div class="etapa-left"><div class="etapa-num">6</div><div class="etapa-line"></div></div>
+        <div class="etapa-body">
+          <div class="etapa-head">
+            <div class="etapa-title">🏆 Execução do 2º Playoff — 2º Bimestre</div>
+          </div>
+          <div class="etapa-desc">
+            <strong>Período:</strong> 2º Bimestre letivo (maio–junho).<br>
+            <strong>Monitoramento:</strong> Mesmo protocolo do 1º Playoff — frequência, percentual de tarefas e desempenho por turma, com ajustes derivados do ACT entre bimestres.<br>
+            <strong>Divulgação:</strong> Ranking das turmas atualizado e comunicado periodicamente para manter o engajamento até o fim.<br>
+            <strong>Encerramento:</strong> Apuração do Campeão do 2º Playoff — turma classificada para disputar a Grande Final contra o Campeão do 1º Bimestre.<br>
+            <strong>Resultado esperado:</strong> Dois campeões bimestrais definidos e prontos para a grande decisão.
+          </div>
+          <div class="etapa-row">
+            <div class="chip">👤<input class="ri" type="text" placeholder="Responsável" id="resp_6" data-key="resp_6" oninput="dirty()" style="width:130px"></div>
+            <div class="chip">📅
+              <select class="si" id="date_6" data-key="date_6" onchange="dirty()">
+                <option value="">Selecionar período</option>
+                <option value="Maio — 2º Bimestre">Maio — 2º Bimestre</option>
+                <option value="Maio a Junho">Maio a Junho</option>
+                <option value="2º Bimestre completo">2º Bimestre completo</option>
+                <option value="Semanas 9–16 do semestre">Semanas 9–16 do semestre</option>
+              </select>
+            </div>
+            <select class="si" id="status_6" data-key="status_6" onchange="dirty();updateProgress()">
+              <option value="pendente">⬜ Pendente</option>
+              <option value="andamento">🔵 Em andamento</option>
+              <option value="concluido">✅ Concluído</option>
+              <option value="atrasado">🔴 Atrasado</option>
+            </select>
+            <span class="badge bg">DO</span><span class="badge by">CHECK</span><span class="badge bp">2º Playoff</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- E7 -->
+      <div class="etapa e7">
+        <div class="etapa-left"><div class="etapa-num">7</div><div class="etapa-line"></div></div>
+        <div class="etapa-body">
+          <div class="etapa-head">
+            <div class="etapa-title">⚽ Grande Final — Campeão 1º Bim × Campeão 2º Bim</div>
+          </div>
+          <div class="etapa-desc">
+            <strong>Formato:</strong> A turma campeã do 1º Playoff enfrenta a turma campeã do 2º Playoff em jogo(s) real(is) de futebol — o grande momento de culminância do semestre.<br>
+            <strong>Local:</strong> Ambiente escolar ou espaço parceiro, respeitando inclusão, disciplina, respeito e espírito esportivo.<br>
+            <strong>Participação condicionada a:</strong> frequência escolar e conduta individual dos estudantes.<br>
+            <strong>Celebração:</strong> Premiação do Campeão do Semestre e reconhecimento de todas as turmas participantes.<br>
+            <strong>Resultado esperado:</strong> Culminância coletiva memorável que consolida o protagonismo estudantil e encerra o semestre com celebração.
+          </div>
+          <div class="etapa-row">
+            <div class="chip">👤<input class="ri" type="text" placeholder="Responsável" id="resp_7" data-key="resp_7" oninput="dirty()" style="width:130px"></div>
+            <div class="chip">📅
+              <select class="si" id="date_7" data-key="date_7" onchange="dirty()">
+                <option value="">Selecionar data</option>
+                <option value="Final de Junho">Final de Junho</option>
+                <option value="1ª semana de Julho">1ª semana de Julho</option>
+                <option value="2ª semana de Julho">2ª semana de Julho</option>
+                <option value="Semana de Encerramento">Semana de Encerramento</option>
+                <option value="Última semana do semestre">Última semana do semestre</option>
+              </select>
+            </div>
+            <select class="si" id="status_7" data-key="status_7" onchange="dirty();updateProgress()">
+              <option value="pendente">⬜ Pendente</option>
+              <option value="andamento">🔵 Em andamento</option>
+              <option value="concluido">✅ Concluído</option>
+              <option value="atrasado">🔴 Atrasado</option>
+            </select>
+            <span class="badge bp">ACT</span><span class="badge bg">Culminância</span><span class="badge br">Grande Final</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /etapas -->
+
+    <!-- PROGRESS -->
+    <div class="card" style="margin-top:.75rem">
+      <h3 style="font-size:12px;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.75rem;font-weight:600">Progresso das Etapas</h3>
+      <div id="prog-wrap">
+        <div class="progress-row"><div class="progress-label"><strong>1. Alinhamento Gestora</strong><span id="p1t">0%</span></div><div class="progress-track"><div class="progress-fill" id="p1f" style="width:0%;background:var(--blue)"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><strong>2. Líderes e Grêmio</strong><span id="p2t">0%</span></div><div class="progress-track"><div class="progress-fill" id="p2f" style="width:0%;background:var(--green)"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><strong>3. Formação ATPCG</strong><span id="p3t">0%</span></div><div class="progress-track"><div class="progress-fill" id="p3f" style="width:0%;background:var(--orange)"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><strong>4. 1º Playoff</strong><span id="p4t">0%</span></div><div class="progress-track"><div class="progress-fill" id="p4f" style="width:0%;background:var(--yellow)"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><strong>5. Ajuste de Rota</strong><span id="p5t">0%</span></div><div class="progress-track"><div class="progress-fill" id="p5f" style="width:0%;background:var(--teal)"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><strong>6. 2º Playoff</strong><span id="p6t">0%</span></div><div class="progress-track"><div class="progress-fill" id="p6f" style="width:0%;background:var(--purple)"></div></div></div>
+        <div class="progress-row"><div class="progress-label"><strong>7. Grande Final</strong><span id="p7t">0%</span></div><div class="progress-track"><div class="progress-fill" id="p7f" style="width:0%;background:var(--red)"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ COPA ESTRUTURA ══════════════════════════════ -->
+  <section id="copa">
+    <div class="section-tag">Como funciona a competição</div>
+    <h2>Estrutura da Copa — 2 Playoffs + Grande Final</h2>
+    <p>A copa funciona em dois ciclos bimestrais independentes. Cada bimestre tem seu próprio campeão — e esses dois campeões se enfrentam na <strong>Grande Final do Semestre</strong>.</p>
+
+    <div class="bracket">
+      <!-- 1º Bimestre -->
+      <div class="bimestre-block">
+        <div class="bimestre-title"><span style="background:var(--blue-l);color:var(--blue);border-radius:6px;padding:.2rem .6rem;font-size:12px;font-weight:700">1º BIMESTRE</span> 1º Playoff</div>
+        <div class="fase-row">
+          <span class="fase-label">Fase Grupos</span>
+          <div class="fase-turmas">
+            <span class="turma-slot">Todas as turmas participam</span>
+            <span style="font-size:11px;color:var(--ink3)">→ critérios: tarefas + freq. + desempenho</span>
+          </div>
+        </div>
+        <div class="fase-row">
+          <span class="fase-label">Semifinal</span>
+          <div class="fase-turmas">
+            <span class="turma-slot finalist">Turma A</span>
+            <span class="vs">vs</span>
+            <span class="turma-slot finalist">Turma B</span>
+            <span style="font-size:11px;color:var(--ink3);margin-left:8px">e</span>
+            <span class="turma-slot finalist" style="margin-left:8px">Turma C</span>
+            <span class="vs">vs</span>
+            <span class="turma-slot finalist">Turma D</span>
+          </div>
+        </div>
+        <div class="fase-row">
+          <span class="fase-label">Campeão</span>
+          <div class="fase-turmas">
+            <span class="turma-slot winner">🏆 Campeão do 1º Bimestre</span>
+            <span style="font-size:11px;color:var(--ink3)">→ classificado para a Grande Final</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2º Bimestre -->
+      <div class="bimestre-block">
+        <div class="bimestre-title"><span style="background:var(--purple-l);color:var(--purple);border-radius:6px;padding:.2rem .6rem;font-size:12px;font-weight:700">2º BIMESTRE</span> 2º Playoff</div>
+        <div class="fase-row">
+          <span class="fase-label">Fase Grupos</span>
+          <div class="fase-turmas">
+            <span class="turma-slot">Todas as turmas participam novamente</span>
+            <span style="font-size:11px;color:var(--ink3)">→ novo ciclo, nova chance para todas</span>
+          </div>
+        </div>
+        <div class="fase-row">
+          <span class="fase-label">Semifinal</span>
+          <div class="fase-turmas">
+            <span class="turma-slot finalist">Turma A</span>
+            <span class="vs">vs</span>
+            <span class="turma-slot finalist">Turma B</span>
+            <span style="font-size:11px;color:var(--ink3);margin-left:8px">e</span>
+            <span class="turma-slot finalist" style="margin-left:8px">Turma C</span>
+            <span class="vs">vs</span>
+            <span class="turma-slot finalist">Turma D</span>
+          </div>
+        </div>
+        <div class="fase-row">
+          <span class="fase-label">Campeão</span>
+          <div class="fase-turmas">
+            <span class="turma-slot winner" style="background:var(--purple-l);border-color:rgba(107,63,160,.25);color:var(--purple)">🏆 Campeão do 2º Bimestre</span>
+            <span style="font-size:11px;color:var(--ink3)">→ classificado para a Grande Final</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRANDE FINAL -->
+      <div class="final-match">
+        <span class="trophy">🏆</span>
+        <div style="flex:1">
+          <div class="final-title">Grande Final do Semestre</div>
+          <div class="final-sub" style="margin-top:.2rem">Campeão do 1º Bimestre <strong>×</strong> Campeão do 2º Bimestre — jogo(s) real(is) de futebol na culminância do semestre</div>
+        </div>
+        <div style="text-align:right">
+          <span class="badge br" style="font-size:11px;padding:.25rem .7rem">⚽ Culminância</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="criterio-grid">
+      <div class="criterio-item">
+        <div class="c-icon" style="background:var(--green-l)">📝</div>
+        <div><div class="c-title">Realização qualificada das Tarefas SP</div><div class="c-desc">% de tarefas entregues com qualidade mínima por turma — via plataforma oficial</div></div>
+      </div>
+      <div class="criterio-item">
+        <div class="c-icon" style="background:var(--blue-l)">🎯</div>
+        <div><div class="c-title">Frequência escolar da turma</div><div class="c-desc">Média de frequência dos estudantes no bimestre avaliado</div></div>
+      </div>
+      <div class="criterio-item">
+        <div class="c-icon" style="background:var(--yellow-l)">📊</div>
+        <div><div class="c-title">Desempenho acadêmico</div><div class="c-desc">Indicadores de aprendizagem e resultados nas avaliações do bimestre</div></div>
+      </div>
+      <div class="criterio-item">
+        <div class="c-icon" style="background:var(--purple-l)">🤝</div>
+        <div><div class="c-title">Conduta e convivência</div><div class="c-desc">Participação condicionada à frequência e conduta escolar individual</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MONITORAMENTO ══════════════════════════════ -->
+  <section id="monitoramento">
+    <div class="section-tag">Check — Verificação por bimestre</div>
+    <h2>Registro de Monitoramento</h2>
+    <p>Preencha os dados de cada turma ao longo dos dois playoffs. O sistema calcula o ranking automaticamente a partir das informações inseridas.</p>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('tab1',this)">🏆 1º Bimestre — Playoff 1</button>
+      <button class="tab-btn" onclick="switchTab('tab2',this)">🏆 2º Bimestre — Playoff 2</button>
+      <button class="tab-btn" onclick="switchTab('tab3',this)">⚽ Grande Final</button>
+      <button class="tab-btn" onclick="switchTab('tab4',this)">📋 Indicadores Gerais</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <div class="tab-pane active" id="tab1">
+      <div class="card">
+        <h3 style="font-size:13px;margin-bottom:.25rem">1º Playoff — Acompanhamento por Turma</h3>
+        <p style="font-size:12px;margin-bottom:.75rem">Registre o % de tarefas, frequência e nota de desempenho de cada turma no 1º Bimestre.</p>
+        <div style="overflow-x:auto">
+        <table class="ind-table">
+          <thead>
+            <tr>
+              <th>Turma</th><th>% Tarefas</th><th>% Frequência</th><th>Nota Desempenho</th><th>Conduta</th><th>Situação</th><th>Obs.</th>
+            </tr>
+          </thead>
+          <tbody id="t1-tbody">
+          </tbody>
+        </table>
+        </div>
+        <div style="margin-top:.75rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button onclick="addTurma(1)" style="background:var(--green-l);color:var(--green);border:1px solid rgba(26,122,60,.2);border-radius:6px;padding:.3rem .8rem;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">+ Adicionar turma</button>
+          <span style="font-size:11px;color:var(--ink3)">Turma com melhores resultados em Tarefas + Freq. + Desempenho avança para a semifinal</span>
+        </div>
+        <div style="margin-top:.85rem;padding:.75rem 1rem;background:var(--green-l);border:1px solid rgba(26,122,60,.2);border-radius:var(--r)">
+          <span style="font-size:12px;font-weight:600;color:var(--green)">🏆 Campeão do 1º Bimestre: </span>
+          <input class="ri" type="text" placeholder="Preencher após apuração" id="camp_1bim" data-key="camp_1bim" oninput="dirty()" style="width:220px;font-weight:600">
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2 -->
+    <div class="tab-pane" id="tab2">
+      <div class="card">
+        <h3 style="font-size:13px;margin-bottom:.25rem">2º Playoff — Acompanhamento por Turma</h3>
+        <p style="font-size:12px;margin-bottom:.75rem">Novo ciclo — todas as turmas participam novamente. Registre os dados do 2º Bimestre.</p>
+        <div style="overflow-x:auto">
+        <table class="ind-table">
+          <thead>
+            <tr>
+              <th>Turma</th><th>% Tarefas</th><th>% Frequência</th><th>Nota Desempenho</th><th>Conduta</th><th>Situação</th><th>Obs.</th>
+            </tr>
+          </thead>
+          <tbody id="t2-tbody">
+          </tbody>
+        </table>
+        </div>
+        <div style="margin-top:.75rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button onclick="addTurma(2)" style="background:var(--purple-l);color:var(--purple);border:1px solid rgba(107,63,160,.2);border-radius:6px;padding:.3rem .8rem;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif">+ Adicionar turma</button>
+          <span style="font-size:11px;color:var(--ink3)">Mesmo critério do 1º Playoff — resultado independente do bimestre anterior</span>
+        </div>
+        <div style="margin-top:.85rem;padding:.75rem 1rem;background:var(--purple-l);border:1px solid rgba(107,63,160,.2);border-radius:var(--r)">
+          <span style="font-size:12px;font-weight:600;color:var(--purple)">🏆 Campeão do 2º Bimestre: </span>
+          <input class="ri" type="text" placeholder="Preencher após apuração" id="camp_2bim" data-key="camp_2bim" oninput="dirty()" style="width:220px;font-weight:600">
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3 -->
+    <div class="tab-pane" id="tab3">
+      <div class="card">
+        <h3 style="font-size:13px;margin-bottom:.65rem">⚽ Grande Final do Semestre</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem">
+          <div style="background:var(--green-l);border:1px solid rgba(26,122,60,.2);border-radius:var(--r);padding:.85rem 1rem;text-align:center">
+            <div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem">Finalista 1</div>
+            <div style="font-size:13px;font-weight:700;color:var(--green)" id="final_t1_display">Campeão do 1º Bimestre</div>
+            <input class="ri" type="text" placeholder="Confirmar turma finalista" id="final_t1" data-key="final_t1" oninput="dirty()" style="width:100%;margin-top:.5rem;text-align:center">
+          </div>
+          <div style="background:var(--purple-l);border:1px solid rgba(107,63,160,.2);border-radius:var(--r);padding:.85rem 1rem;text-align:center">
+            <div style="font-size:10px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem">Finalista 2</div>
+            <div style="font-size:13px;font-weight:700;color:var(--purple)" id="final_t2_display">Campeão do 2º Bimestre</div>
+            <input class="ri" type="text" placeholder="Confirmar turma finalista" id="final_t2" data-key="final_t2" oninput="dirty()" style="width:100%;margin-top:.5rem;text-align:center">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:.85rem">
+          <div><div class="crono-label">Data do Jogo Final</div>
+            <select class="si" id="data_final" data-key="data_final" onchange="dirty()" style="width:100%;font-size:12px">
+              <option value="">Selecionar</option>
+              <option>Final de Junho</option><option>1ª semana de Julho</option><option>2ª semana de Julho</option><option>Semana de Encerramento</option><option>Última semana do semestre</option>
+            </select>
+          </div>
+          <div><div class="crono-label">Local</div>
+            <select class="si" id="local_final" data-key="local_final" onchange="dirty()" style="width:100%;font-size:12px">
+              <option value="">Selecionar</option>
+              <option>Quadra da escola</option><option>Quadra parceira</option><option>CEU</option><option>Campo municipal</option><option>Espaço parceiro</option>
+            </select>
+          </div>
+          <div><div class="crono-label">Horário</div>
+            <select class="si" id="horario_final" data-key="horario_final" onchange="dirty()" style="width:100%;font-size:12px">
+              <option value="">Selecionar</option>
+              <option>Manhã — período de aulas</option><option>Tarde — período de aulas</option><option>Contraturno — manhã</option><option>Contraturno — tarde</option>
+            </select>
+          </div>
+        </div>
+        <div style="padding:.85rem 1rem;background:linear-gradient(135deg,var(--green-l),var(--blue-l));border:1px solid rgba(26,122,60,.2);border-radius:var(--r)">
+          <div style="font-size:12px;font-weight:700;color:var(--ink);margin-bottom:.3rem">🏆 Campeão do Semestre</div>
+          <input class="ri" type="text" placeholder="Preencher após a Grande Final" id="camp_semestre" data-key="camp_semestre" oninput="dirty()" style="width:100%;font-size:13px;font-weight:600;padding:.4rem .75rem">
+        </div>
+        <div style="margin-top:.75rem">
+          <div class="crono-label" style="margin-bottom:.4rem">Observações da Final</div>
+          <textarea id="obs_final" data-key="obs_final" oninput="dirty()" placeholder="Registre como foi o evento, quantidade de espectadores, clima, destaques…" style="width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r);color:var(--ink);font-size:12px;font-family:'Inter',sans-serif;padding:.65rem .85rem;min-height:80px;resize:vertical;outline:none"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4 -->
+    <div class="tab-pane" id="tab4">
+      <div class="card">
+        <h3 style="font-size:13px;margin-bottom:.75rem">Indicadores Gerais da Escola</h3>
+        <div style="overflow-x:auto">
+        <table class="ind-table">
+          <thead><tr><th>Indicador</th><th>1º Bimestre</th><th>2º Bimestre</th><th>Meta</th><th>Tendência</th></tr></thead>
+          <tbody>
+            <tr><td class="turma-label">% Tarefas realizadas (escola)</td>
+              <td><input class="full-input" type="text" placeholder="ex: 78%" id="ind_tar_1" data-key="ind_tar_1" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="ex: 84%" id="ind_tar_2" data-key="ind_tar_2" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="ex: 85%" id="ind_tar_meta" data-key="ind_tar_meta" oninput="dirty()"></td>
+              <td><select class="full-input si" id="ind_tar_tend" data-key="ind_tar_tend" onchange="dirty()"><option value="">—</option><option>↑ Crescendo</option><option>→ Estável</option><option>↓ Caindo</option></select></td>
+            </tr>
+            <tr><td class="turma-label">Frequência média (escola)</td>
+              <td><input class="full-input" type="text" placeholder="ex: 91%" id="ind_freq_1" data-key="ind_freq_1" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="ex: 93%" id="ind_freq_2" data-key="ind_freq_2" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="ex: 94%" id="ind_freq_meta" data-key="ind_freq_meta" oninput="dirty()"></td>
+              <td><select class="full-input si" id="ind_freq_tend" data-key="ind_freq_tend" onchange="dirty()"><option value="">—</option><option>↑ Crescendo</option><option>→ Estável</option><option>↓ Caindo</option></select></td>
+            </tr>
+            <tr><td class="turma-label">Turmas semifinalistas</td>
+              <td><input class="full-input" type="text" placeholder="ex: 4 turmas" id="ind_semi_1" data-key="ind_semi_1" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="ex: 4 turmas" id="ind_semi_2" data-key="ind_semi_2" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="4–6 turmas" id="ind_semi_meta" data-key="ind_semi_meta" oninput="dirty()"></td>
+              <td><select class="full-input si" id="ind_semi_tend" data-key="ind_semi_tend" onchange="dirty()"><option value="">—</option><option>↑ Crescendo</option><option>→ Estável</option><option>↓ Caindo</option></select></td>
+            </tr>
+            <tr><td class="turma-label">Engajamento líderes</td>
+              <td><input class="full-input" type="text" placeholder="Alta/Média/Baixa" id="ind_lid_1" data-key="ind_lid_1" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="Alta/Média/Baixa" id="ind_lid_2" data-key="ind_lid_2" oninput="dirty()"></td>
+              <td><input class="full-input" type="text" placeholder="Alta" id="ind_lid_meta" data-key="ind_lid_meta" oninput="dirty()"></td>
+              <td><select class="full-input si" id="ind_lid_tend" data-key="ind_lid_tend" onchange="dirty()"><option value="">—</option><option>↑ Crescendo</option><option>→ Estável</option><option>↓ Caindo</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div class="card" style="margin-top:10px">
+        <h3 style="font-size:13px;margin-bottom:.65rem">📝 Notas do Gestor — Observações PDCA</h3>
+        <textarea id="notas" data-key="notas" oninput="dirty()" placeholder="Registre observações, decisões tomadas, ajustes entre bimestres e próximos passos do ciclo PDCA…" style="width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r);color:var(--ink);font-size:13px;font-family:'Inter',sans-serif;padding:.7rem .9rem;min-height:100px;resize:vertical;outline:none"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ AVALIAÇÃO ══════════════════════════════ -->
+  <section id="avaliacao">
+    <div class="section-tag">Check — Indicadores formais</div>
+    <h2>Avaliação</h2>
+    <div class="ind-grid">
+      <div class="ind-card" style="border-color:var(--green)"><div class="ind-card-title" style="color:var(--green)">01 — Engajamento Tarefa SP</div><div class="ind-card-val">% de tarefas realizadas por turma</div><div class="ind-card-tool">Instrumento: relatórios da plataforma Tarefa SP — bimestral</div></div>
+      <div class="ind-card" style="border-color:var(--blue)"><div class="ind-card-title" style="color:var(--blue)">02 — Frequência Escolar</div><div class="ind-card-val">Taxa de presença dos estudantes</div><div class="ind-card-tool">Instrumento: sistema de frequência — apurado bimestralmente</div></div>
+      <div class="ind-card" style="border-color:var(--yellow)"><div class="ind-card-title" style="color:var(--yellow)">03 — Desempenho Acadêmico</div><div class="ind-card-val">Notas e indicadores de aprendizagem</div><div class="ind-card-tool">Instrumento: relatórios bimestrais e Prova Paulista</div></div>
+      <div class="ind-card" style="border-color:var(--purple)"><div class="ind-card-title" style="color:var(--purple)">04 — Participação Estudantil</div><div class="ind-card-val">Protagonismo e mobilização por ciclo</div><div class="ind-card-tool">Instrumento: observação pedagógica e feedback da comunidade</div></div>
+    </div>
+  </section>
+
+  <!-- ══ CRONOGRAMA ══════════════════════════════ -->
+  <section id="cronograma">
+    <div class="section-tag">Linha do tempo — editável</div>
+    <h2>Cronograma do Semestre</h2>
+    <p>Ajuste os períodos de cada etapa conforme o calendário da escola. Use os presets ou selecione o período mais adequado.</p>
+
+    <!-- VISUAL GANTT -->
+    <div class="gantt">
+      <table class="gantt-table">
+        <thead>
+          <tr>
+            <th class="lc">Etapa</th>
+            <th>Mar</th><th>Abr</th><th>Mai</th><th>Jun</th><th>Jul</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lc2">1. Alinhamento Gestora</td>
+            <td><div class="gcell"><div class="gbar" style="background:var(--blue);width:100%">●</div></div></td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td class="lc2">2. Líderes e Grêmio</td>
+            <td><div class="gbar" style="background:var(--green);width:100%">●</div></td>
+            <td><div class="gbar" style="background:var(--green);width:40%">●</div></td>
+            <td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td class="lc2">3. Formação ATPCG</td>
+            <td><div class="gbar" style="background:var(--orange);width:50%">●</div></td>
+            <td><div class="gbar" style="background:var(--orange);width:100%">●</div></td>
+            <td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td class="lc2" style="color:var(--blue);font-weight:700">4. 1º PLAYOFF</td>
+            <td></td>
+            <td><div class="gbar" style="background:var(--blue);width:100%">🏆 1º</div></td>
+            <td><div class="gbar" style="background:var(--blue);width:100%">🏆 1º</div></td>
+            <td></td><td></td>
+          </tr>
+          <tr>
+            <td class="lc2">5. Ajuste de Rota</td>
+            <td></td><td></td>
+            <td><div class="gbar" style="background:var(--teal);width:60%">🔄</div></td>
+            <td></td><td></td>
+          </tr>
+          <tr>
+            <td class="lc2" style="color:var(--purple);font-weight:700">6. 2º PLAYOFF</td>
+            <td></td><td></td>
+            <td><div class="gbar" style="background:var(--purple);width:40%">🏆 2º</div></td>
+            <td><div class="gbar" style="background:var(--purple);width:100%">🏆 2º</div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="lc2" style="color:var(--red);font-weight:700">7. ⚽ GRANDE FINAL</td>
+            <td></td><td></td><td></td>
+            <td><div class="gbar" style="background:var(--red);width:50%">⚽</div></td>
+            <td><div class="gbar" style="background:var(--red);width:80%">⚽ FINAL</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CRONOGRAMA EDITÁVEL -->
+    <h3 style="font-size:13px;margin:1.25rem 0 .65rem;color:var(--ink2);font-weight:600">Datas editáveis — use os presets ou ajuste manualmente</h3>
+    <div class="crono-grid">
+      <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.7rem .9rem;align-items:center;font-size:12px">
+        <span style="font-weight:600;color:var(--ink)">Início do semestre</span>
+        <div><div class="crono-label">Preset</div>
+          <select class="si" id="cr_inicio" data-key="cr_inicio" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>1ª semana de Março</option><option>2ª semana de Março</option><option>3ª semana de Março</option>
+          </select></div>
+        <span></span><span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.7rem .9rem;align-items:center;font-size:12px">
+        <span style="font-weight:600;color:var(--blue)">🏆 1º Playoff</span>
+        <div><div class="crono-label">Início</div>
+          <select class="si" id="cr_p1_ini" data-key="cr_p1_ini" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>Início de Abril</option><option>2ª semana de Abril</option><option>Final de Março</option>
+          </select></div>
+        <div><div class="crono-label">Encerramento</div>
+          <select class="si" id="cr_p1_fim" data-key="cr_p1_fim" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>Final de Abril</option><option>1ª semana de Maio</option><option>Fim do 1º Bimestre</option>
+          </select></div>
+        <div><div class="crono-label">Apuração</div>
+          <select class="si" id="cr_p1_apu" data-key="cr_p1_apu" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>Final de Abril</option><option>1ª semana de Maio</option><option>Após conselho de classe</option>
+          </select></div>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr 1fr;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.7rem .9rem;align-items:center;font-size:12px">
+        <span style="font-weight:600;color:var(--teal)">🔄 Ajuste de Rota</span>
+        <div><div class="crono-label">Data (ATPCG)</div>
+          <select class="si" id="cr_ajuste" data-key="cr_ajuste" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>1ª semana de Maio</option><option>2ª semana de Maio</option><option>ATPCG — entre bimestres</option><option>Início do 2º Bimestre</option>
+          </select></div>
+        <span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr 1fr 1fr;gap:8px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:.7rem .9rem;align-items:center;font-size:12px">
+        <span style="font-weight:600;color:var(--purple)">🏆 2º Playoff</span>
+        <div><div class="crono-label">Início</div>
+          <select class="si" id="cr_p2_ini" data-key="cr_p2_ini" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>Início de Maio</option><option>2ª semana de Maio</option><option>Final de Maio</option>
+          </select></div>
+        <div><div class="crono-label">Encerramento</div>
+          <select class="si" id="cr_p2_fim" data-key="cr_p2_fim" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>Final de Junho</option><option>1ª semana de Julho</option><option>Fim do 2º Bimestre</option>
+          </select></div>
+        <div><div class="crono-label">Apuração</div>
+          <select class="si" id="cr_p2_apu" data-key="cr_p2_apu" onchange="dirty()" style="width:100%">
+            <option value="">Selecionar</option>
+            <option>Final de Junho</option><option>1ª semana de Julho</option><option>Após conselho de classe</option>
+          </select></div>
+      </div>
+      <div style="display:grid;grid-template-columns:140px 1fr 1fr;gap:8px;background:var(--surface);border:1px solid rgba(192,57,43,.2);border-radius:var(--r);padding:.7rem .9rem;align-items:center;font-size:12px">
+        <span style="font-weight:700;color:var(--red)">⚽ Grande Final</span>
+        <div><div class="crono-label">Data do Jogo</div>
+          <select class="si" id="cr_final" data-key="cr_final" onchange="dirty()" style="width:100%;border-color:rgba(192,57,43,.3)">
+            <option value="">Selecionar</option>
+            <option>Final de Junho</option><option>1ª semana de Julho</option><option>2ª semana de Julho</option><option>Semana de Encerramento</option><option>Última semana do semestre</option>
+          </select></div>
+        <div><div class="crono-label">Local</div>
+          <select class="si" id="cr_local" data-key="cr_local" onchange="dirty()" style="width:100%;border-color:rgba(192,57,43,.3)">
+            <option value="">Selecionar</option>
+            <option>Quadra da escola</option><option>Quadra parceira</option><option>CEU</option><option>Campo municipal</option>
+          </select></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RESULTADOS ══════════════════════════════ -->
+  <section id="resultados">
+    <div class="section-tag">O que esperamos transformar</div>
+    <h2>Resultados Esperados</h2>
+    <div class="result-list">
+      <div class="result-item"><div class="result-num">1</div><div class="result-text"><strong>Aumento do engajamento</strong> com as tarefas do Tarefa SP nos dois ciclos bimestrais — a competição renovada a cada bimestre mantém a motivação ao longo de todo o semestre.</div></div>
+      <div class="result-item"><div class="result-num">2</div><div class="result-text"><strong>Melhoria dos indicadores de aprendizagem</strong> — frequência, desempenho nas avaliações e percentual de tarefas qualificadas, monitorados bimestralmente com possibilidade de correção de rota.</div></div>
+      <div class="result-item"><div class="result-num">3</div><div class="result-text"><strong>Fortalecimento das lideranças estudantis</strong> em dois momentos distintos — líderes engajados em ambos os playoffs como multiplicadores pedagógicos.</div></div>
+      <div class="result-item"><div class="result-num">4</div><div class="result-text"><strong>Clima escolar mais colaborativo</strong> — a estrutura de dois playoffs oferece a turmas que não venceram o primeiro ciclo uma nova oportunidade de se destacar no segundo.</div></div>
+      <div class="result-item"><div class="result-num">5</div><div class="result-text"><strong>Grande Final do Semestre</strong> como culminância coletiva memorável — jogo real de futebol entre os melhores de cada bimestre, celebrando o protagonismo estudantil e o esforço do semestre inteiro.</div></div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<!-- SAVE BAR -->
+<div class="save-bar" id="save-bar">
+  <span class="save-hint">Alterações não salvas</span>
+  <button class="save-btn" onclick="saveData()">💾 Salvar</button>
+</div>
+
+<footer>EE Luiz Simioni Sobrinho — Copa da Aprendizagem · Tarefa SP 2026 · Documento dinâmico para a comunidade escolar</footer>
+
+<script>
+const STORE='copa2026_v2';
+let _dirty=false;
+const turmas={1:[],2:[]};
+
+function dirty(){_dirty=true;document.getElementById('save-bar').classList.add('visible')}
+
+function loadData(){
+  try{
+    const d=JSON.parse(localStorage.getItem(STORE)||'{}');
+    Object.keys(d).forEach(k=>{
+      if(k==='_ts'||k==='_turmas1'||k==='_turmas2')return;
+      const el=document.getElementById(k);
+      if(!el)return;
+      if(el.tagName==='SELECT'){for(let o of el.options)if(o.value===d[k]){o.selected=true;break}}
+      else el.value=d[k]||'';
+    });
+    if(d._ts)document.getElementById('last-update').textContent=d._ts;
+    if(d._turmas1){JSON.parse(d._turmas1).forEach(r=>addTurmaRow(1,r))}
+    if(d._turmas2){JSON.parse(d._turmas2).forEach(r=>addTurmaRow(2,r))}
+    updateProgress();
+  }catch(e){console.warn(e)}
+}
+
+function saveData(){
+  const d={_ts:new Date().toLocaleString('pt-BR')};
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    if(el.tagName==='TEXTAREA'||el.tagName==='INPUT'||el.tagName==='SELECT')
+      d[el.dataset.key]=el.value;
+  });
+  d._turmas1=JSON.stringify(collectTurmas(1));
+  d._turmas2=JSON.stringify(collectTurmas(2));
+  localStorage.setItem(STORE,JSON.stringify(d));
+  document.getElementById('last-update').textContent=d._ts;
+  _dirty=false;
+  document.getElementById('save-bar').classList.remove('visible');
+  updateProgress();
+  const s=document.getElementById('stamp');
+  s.style.borderColor='rgba(26,122,60,.4)';setTimeout(()=>s.style.borderColor='',1500);
+}
+
+function collectTurmas(n){
+  const rows=document.querySelectorAll(`#t${n}-tbody tr`);
+  return Array.from(rows).map(r=>{
+    return Array.from(r.querySelectorAll('input,select')).map(el=>el.value);
+  });
+}
+
+function addTurma(n,vals){
+  addTurmaRow(n,vals);
+  dirty();
+}
+
+function addTurmaRow(n,vals){
+  const tbody=document.getElementById('t'+n+'-tbody');
+  const idx=tbody.rows.length+1;
+  const cols=['nome','tarefas','freq','desemp','conduta','situacao','obs'];
+  const tr=document.createElement('tr');
+  const defaults=vals||[];
+  const situacoes=['Em disputa','Semifinal','Eliminada','Campeã do bimestre'];
+  const html=`
+    <td><input class="full-input" type="text" placeholder="ex: 6A" value="${defaults[0]||''}" oninput="dirty()"></td>
+    <td><input class="full-input" type="text" placeholder="%" value="${defaults[1]||''}" oninput="dirty()"></td>
+    <td><input class="full-input" type="text" placeholder="%" value="${defaults[2]||''}" oninput="dirty()"></td>
+    <td><input class="full-input" type="text" placeholder="0–10" value="${defaults[3]||''}" oninput="dirty()"></td>
+    <td><select class="full-input si" oninput="dirty()">
+      <option ${defaults[4]==='Boa'?'selected':''}>Boa</option>
+      <option ${defaults[4]==='Regular'?'selected':''}>Regular</option>
+      <option ${defaults[4]==='Insatisfatória'?'selected':''}>Insatisfatória</option>
+    </select></td>
+    <td><select class="full-input si" oninput="dirty()">
+      <option value="" ${!defaults[5]?'selected':''}>—</option>
+      <option ${defaults[5]==='Em disputa'?'selected':''}>Em disputa</option>
+      <option ${defaults[5]==='Semifinal'?'selected':''}>Semifinal</option>
+      <option ${defaults[5]==='Eliminada'?'selected':''}>Eliminada</option>
+      <option ${defaults[5]==='Campeã do bimestre'?'selected':''}>Campeã do bimestre</option>
+    </select></td>
+    <td><input class="full-input" type="text" placeholder="obs" value="${defaults[6]||''}" oninput="dirty()"></td>
+  `;
+  tr.innerHTML=html;
+  tbody.appendChild(tr);
+}
+
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function statusW(v){return v==='concluido'?100:v==='andamento'?50:v==='atrasado'?15:0}
+const pColors=['var(--blue)','var(--green)','var(--orange)','var(--yellow)','var(--teal)','var(--purple)','var(--red)'];
+function updateProgress(){
+  for(let i=1;i<=7;i++){
+    const sel=document.getElementById('status_'+i);
+    const w=statusW(sel?sel.value:'pendente');
+    const f=document.getElementById('p'+i+'f');
+    const t=document.getElementById('p'+i+'t');
+    if(f){f.style.width=w+'%';f.style.background=pColors[i-1]}
+    if(t)t.textContent=w+'%';
+  }
+}
+
+// NAV highlight
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('nav a[href^="#"]');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){nls.forEach(l=>l.classList.remove('active'));const a=document.querySelector(`nav a[href="#${e.target.id}"]`);if(a)a.classList.add('active')}});
+},{threshold:.3}).observe&&secs.forEach(s=>new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){nls.forEach(l=>l.classList.remove('active'));const a=document.querySelector(`nav a[href="#${e.target.id}"]`);if(a)a.classList.add('active')}})},{threshold:.3}).observe(s));
+
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveData()}});
+
+loadData();
+</script>
+</body>
+</html>
